@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COR'S | Performance Wear</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Georgia', serif;
+    background:#0f0f0f;
+    color:white;
+}
+
+/* ================= SPLASH ================= */
+#splash{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+#splash img{
+    width:160px;
+    animation:zoom 1.2s ease;
+}
+
+#splash h2{
+    color:red;
+    margin-top:10px;
+    letter-spacing:2px;
+}
+
+@keyframes zoom{
+    from{transform:scale(0); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+@keyframes fadeOut{
+    to{opacity:0; visibility:hidden;}
+}
+
+.hide{
+    animation:fadeOut 1s forwards;
+}
+
+/* ================= HEADER ================= */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    background:black;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+header h1{color:red;}
+
+nav a{
+    color:white;
+    margin:0 10px;
+    text-decoration:none;
+}
+
+.contacto a{
+    color:white;
+    margin-left:10px;
+    text-decoration:none;
+    background:#111;
+    padding:6px 10px;
+    border-radius:8px;
+    border:1px solid red;
+}
+
+.contacto a:hover{
+    background:red;
+}
+
+/* ================= HERO ================= */
+.hero{
+    height:90vh;
+    background:url('https://images.unsplash.com/photo-1599058917765-a780eda07a3e') center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:50px;
+    background:rgba(0,0,0,0.6);
+    padding:20px;
+    border-radius:10px;
+}
+
+/* ================= PRODUCTOS ================= */
+.productos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:40px;
+}
+
+.card{
+    background:#1a1a1a;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card:hover{transform:scale(1.05);}
+
+.slider{
+    position:relative;
+}
+
+.slider img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    display:none;
+}
+
+.slider img.active{
+    display:block;
+}
+
+.prev,.next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    border:none;
+    color:white;
+    padding:10px;
+    cursor:pointer;
+}
+
+.prev{left:10px;}
+.next{right:10px;}
+
+.card-content{
+    padding:15px;
+    text-align:center;
+}
+
+.desc{
+    font-size:14px;
+    color:#ccc;
+    margin:8px 0;
+    line-height:1.4;
+}
+
+button{
+    background:red;
+    border:none;
+    padding:10px;
+    color:white;
+    cursor:pointer;
+    margin-top:5px;
+}
+
+button:hover{background:darkred;}
+
+/* ================= CARRITO ================= */
+.carrito{
+    position:fixed;
+    right:10px;
+    top:80px;
+    background:black;
+    padding:15px;
+    border-radius:10px;
+    width:250px;
+    z-index:1000;
+}
+
+/* ================= WHATSAPP ================= */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:green;
+    padding:15px;
+    border-radius:50%;
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+}
+
+/* ================= COMENTARIOS ================= */
+.comentarios{
+    padding:40px;
+    text-align:center;
+}
+
+.comentario{
+    background:#1a1a1a;
+    margin:15px auto;
+    padding:15px;
+    border-radius:10px;
+    max-width:500px;
+    border-left:4px solid red;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+    <img src="logo.png.jpeg" alt="COR'S Logo">
+    <h2>COR'S PERFORMANCE WEAR</h2>
+</div>
+
+<!-- HEADER -->
+<header>
+<h1>COR'S</h1>
+
+<nav>
+<a href="#">Inicio</a>
+<a href="#productos">Productos</a>
+</nav>
+
+<div class="contacto">
+    <a href="https://instagram.com/TU_USUARIO" target="_blank">📸 Instagram</a>
+    <a href="https://wa.me/524463672129" target="_blank">📲 WhatsApp</a>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<h2>Rinde al máximo 🔥</h2>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="productos">
+
+<!-- PRODUCTO 1 -->
+<div class="card">
+<div class="slider">
+    <img src="blanca.jpg.png" class="active">
+    <img src="blanca2.jpg.jpeg">
+    <img src="blanca3.jpg.jpeg">
+    <button class="prev" onclick="mover(this,-1)">&#10094;</button>
+    <button class="next" onclick="mover(this,1)">&#10095;</button>
+</div>
+
+<div class="card-content">
+<h3>Playera Blanca</h3>
+<p class="desc">Compresión premium ideal para gym, ligera y transpirable.</p>
+
+<select id="talla1">
+<option>S</option><option>M</option><option>L</option>
+</select>
+
+<p>$399 MXN</p>
+<button onclick="agregar('Playera Blanca',399,'talla1')">Agregar</button>
+</div>
+</div>
+
+<!-- PRODUCTO 2 -->
+<div class="card">
+<div class="slider">
+    <img src="negra.jpg.png" class="active">
+    <img src="negra2.jpg.jpeg">
+    <img src="negra4.jpg.jpeg">
+    <button class="prev" onclick="mover(this,-1)">&#10094;</button>
+    <button class="next" onclick="mover(this,1)">&#10095;</button>
+</div>
+
+<div class="card-content">
+<h3>Playera Negra</h3>
+<p class="desc">Ajuste atlético que resalta el físico y mejora rendimiento.</p>
+
+<select id="talla2">
+<option>S</option><option>M</option><option>L</option>
+</select>
+
+<p>$399 MXN</p>
+<button onclick="agregar('Playera Negra',399,'talla2')">Agregar</button>
+</div>
+</div>
+
+<!-- PRODUCTO 3 -->
+<div class="card">
+<div class="slider">
+    <img src="gris.jpg.jpeg" class="active">
+    <img src="gris2.jpg.jpeg">
+    <button class="prev" onclick="mover(this,-1)">&#10094;</button>
+    <button class="next" onclick="mover(this,1)">&#10095;</button>
+</div>
+
+<div class="card-content">
+<h3>Playera Gris</h3>
+<p class="desc">Tela elástica ideal para entrenamientos intensos.</p>
+
+<select id="talla3">
+<option>S</option><option>M</option><option>L</option>
+</select>
+
+<p>$399 MXN</p>
+<button onclick="agregar('Playera Gris',399,'talla3')">Agregar</button>
+</div>
+</div>
+
+</section>
+
+<!-- COMENTARIOS -->
+<section class="comentarios">
+<h2>Reseñas ⭐</h2>
+
+<div class="comentario">
+<p>🔥 Muy buena calidad para gym</p>
+</div>
+
+<div class="comentario">
+<p>💪 Ajuste perfecto y cómoda</p>
+</div>
+
+<div class="comentario">
+<p>🏋️ Llegó rápido y excelente tela</p>
+</div>
+</section>
+
+<!-- CARRITO -->
+<div class="carrito">
+<h3>Carrito 🛒</h3>
+<ul id="lista"></ul>
+<p>Total: $<span id="total">0</span></p>
+<p>📞 +52 446 367 2129</p>
+<button onclick="enviarWhatsApp()">WhatsApp 📲</button>
+</div>
+
+<a class="whatsapp" onclick="enviarWhatsApp()">📲</a>
+
+<script>
+let carrito=[];
+
+function agregar(nombre,precio,tallaId){
+let talla=document.getElementById(tallaId).value;
+carrito.push({nombre,precio,talla});
+actualizar();
+}
+
+function actualizar(){
+let lista=document.getElementById("lista");
+let total=0;
+lista.innerHTML="";
+
+carrito.forEach(item=>{
+let li=document.createElement("li");
+li.textContent=`${item.nombre} (${item.talla}) - $${item.precio}`;
+lista.appendChild(li);
+total+=item.precio;
+});
+
+document.getElementById("total").innerText=total;
+}
+
+function enviarWhatsApp(){
+let mensaje="Hola, quiero comprar:%0A";
+let total=0;
+
+carrito.forEach(item=>{
+mensaje+=`- ${item.nombre} (${item.talla}) $${item.precio}%0A`;
+total+=item.precio;
+});
+
+mensaje+=`%0ATotal: $${total}`;
+
+window.open("https://wa.me/524463672129?text="+mensaje,"_blank");
+}
+
+/* SLIDER */
+function mover(btn,dir){
+let slider=btn.parentElement;
+let imgs=slider.querySelectorAll("img");
+let index=0;
+
+imgs.forEach((img,i)=>{
+if(img.classList.contains("active")){
+index=i;
+img.classList.remove("active");
+}
+});
+
+index+=dir;
+
+if(index<0)index=imgs.length-1;
+if(index>=imgs.length)index=0;
+
+imgs[index].classList.add("active");
+}
+
+/* SPLASH */
+setTimeout(()=>{
+document.getElementById("splash").classList.add("hide");
+},3000);
+</script>
+
+</body>
+</html>
